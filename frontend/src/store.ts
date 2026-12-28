@@ -232,7 +232,8 @@ export async function deleteShape(id: string) {
 export async function saveCalibration(p1: Point, p2: Point, realDistance: number, unit: LengthUnit, label: string) {
   const page = get().page;
   if (!page) return;
-  set({ pendingCalibration: null, page: { ...page, calibration: createCalibration(p1, p2, realDistance, unit, label) } });
+  // Back to Select, so the next click doesn't start another scale by accident.
+  set({ pendingCalibration: null, tool: 'select', page: { ...page, calibration: createCalibration(p1, p2, realDistance, unit, label) } });
   try {
     await api.setCalibration(page.id, { p1, p2, realDistance, unit, label });
     showMessage(`Scale set: ${label}. All measurements updated.`);

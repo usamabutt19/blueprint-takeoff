@@ -161,7 +161,7 @@ Things to try: *"Which drawings are still processing?"*, *"What is measured on p
 
 ## Limitations
 
-- **No login:** MCP uses one fixed token, and everyone shares one workspace with no separate companies. NOTES.md explains how I would add that.
+- **No login:** MCP uses one fixed token, and everyone shares one workspace with no separate companies. Adding login and a company id to every table would fix that.
 - **Local files:** uploads and pages are on local disk, shared with the workers through a Docker volume. Production would use object storage such as S3.
 - **Limited editing:** shapes can be labelled and deleted, but not moved or edited, and there is no undo.
 - **One scale per page:** a sheet with details at different scales would need one per region.
